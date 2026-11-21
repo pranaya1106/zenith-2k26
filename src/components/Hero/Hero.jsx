@@ -121,6 +121,17 @@ export default function Hero() {
           </span>
         </p>
 
+        {/* Hiring hook: the event's Intent to Hire initiative, with the
+            Training & Placements Department */}
+        <p className="hero__hire">
+          <span className="hero__mask">
+            <span className="hero__rise">
+              <span className="hero__hire-badge">Intent to Hire.</span>
+              <span className="hero__hire-copy">Industry-backed problems. Real hiring opportunities.</span>
+            </span>
+          </span>
+        </p>
+
         {/* Live countdown to day one, between the title and the details band */}
         <Countdown className="hero__timer" />
 

@@ -356,6 +356,42 @@
   color: #fff;
 }
 
+/* ---------------------------------------------------- intent to hire ----- */
+/* One plain line in the same language as the date/location band below it:
+   a square violet bullet, then the label in bold and the copy in regular. No
+   fill, no rounding. */
+.hero__hire .hero__rise {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55em;
+  font-size: min(var(--fs-sm), 2.6vh);
+  line-height: 1.4;
+  color: #fff;
+}
+
+.hero__hire-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 800;
+}
+
+/* Same square bullet the details band uses */
+.hero__hire-badge::before {
+  content: '';
+  width: 0.7em;
+  height: 0.7em;
+  flex: none;
+  background: var(--bullet-violet);
+}
+
+.hero__hire-copy {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+}
+
 /* ============================================================= timer ==== */
 /* Placement only; the component's own look lives in Countdown.css */
 .hero__timer {
@@ -478,6 +514,18 @@
   .hero__timer {
     margin-top: var(--stack-gap);
     margin-bottom: 0;
+  }
+
+  /* Label above the copy, copy balanced */
+  .hero__hire .hero__rise {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: min(0.88rem, 2.4vh);
+  }
+
+  .hero__hire-copy {
+    max-width: 30ch;
+    text-wrap: balance;
   }
 
   /* Too long for one line at phone width, so it wraps here and balances */

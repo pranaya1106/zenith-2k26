@@ -2,7 +2,7 @@
  * Standalone problem statements page, served at /problem-statements/.
  *
  * Statements come from `problemStatements` in data/site.js, grouped under
- * each hackathon domain. Domains with no statements yet show a placeholder,
+ * each hackathon track. Tracks with no statements yet show a placeholder,
  * so the page is ready to publish before the briefs are written.
  */
 import { useState } from 'react'
@@ -80,7 +80,7 @@ export default function ProblemStatements() {
 
       <header className="ps-bar">
         <div className="container ps-bar__inner">
-          <a className="ps-bar__back" href="/#domains">
+          <a className="ps-bar__back" href="/#tracks">
             <ArrowRight className="ps-bar__back-icon" />
             Back to ZENITH ’26
           </a>
@@ -103,7 +103,7 @@ export default function ProblemStatements() {
             }
             note={
               total
-                ? `${total} statement${total === 1 ? '' : 's'} across ${domains.length} domains. Pick one, form your team and build.`
+                ? `${total} statement${total === 1 ? '' : 's'} across ${domains.length} tracks. Pick one, form your team and build.`
                 : 'The ’26 problem statements are published here ahead of kickoff. Check back soon.'
             }
             wide

@@ -52,14 +52,12 @@ const perkIcons = {
       <path d="M10 7.5H6.5a3.5 3.5 0 0 0 4 4.4M22 7.5h3.5a3.5 3.5 0 0 1-4 4.4M16 18.5v4M11 27h10M12.5 27l.8-4.5h5.4l.8 4.5" />
     </svg>
   ),
-  // Recognition: certificate with a seal and ribbon
+  // Hiring opportunities: briefcase
   '04': (
     <svg {...iconProps}>
-      <rect x="4" y="6" width="24" height="16" rx="2" {...tint} />
-      <rect x="4" y="6" width="24" height="16" rx="2" />
-      <path d="M8.5 11h9M8.5 15h6" />
-      <circle cx="22" cy="17" r="3.2" />
-      <path d="M20.2 19.7 19.5 27l2.5-1.6 2.5 1.6-.7-7.3" />
+      <rect x="4" y="10" width="24" height="16" rx="2.5" {...tint} />
+      <rect x="4" y="10" width="24" height="16" rx="2.5" />
+      <path d="M12 10V7.5A1.5 1.5 0 0 1 13.5 6h5A1.5 1.5 0 0 1 20 7.5V10M4 17.5h24M14 17.5v2.5h4v-2.5" />
     </svg>
   ),
 }

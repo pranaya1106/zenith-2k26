@@ -34,7 +34,7 @@ export const event = {
   collaborator: 'AWS Student Builder Group at MLRIT',
   stats: [
     { value: '03', label: 'Days' },
-    { value: '03', label: 'Domains' },
+    { value: '03', label: 'Tracks' },
     { value: '24', label: 'Hours' },
     { value: '01', label: 'Community Day' },
   ],
@@ -67,7 +67,7 @@ export const links = {
 
 export const navLinks = [
   { label: 'About', href: '#about' },
-  { label: 'Domains', href: '#domains' },
+  { label: 'Tracks', href: '#tracks' },
   { label: 'Schedule', href: '#schedule' },
   { label: 'Speakers', href: '#speakers' },
   { label: 'Sponsors', href: '#sponsors' },
@@ -79,7 +79,7 @@ export const benefits = [
   {
     index: '01',
     title: 'Network',
-    copy: 'Connect with industry experts and like-minded innovators during the AWS Student Community Day.',
+    copy: 'Work on real industry problems and connect with industry experts and like-minded innovators.',
   },
   {
     index: '02',
@@ -93,15 +93,15 @@ export const benefits = [
   },
   {
     index: '04',
-    title: 'Recognition',
-    copy: 'Earn certificates, showcase your technical skills, and add a valuable achievement to your portfolio.',
+    title: 'Hiring',
+    copy: 'Present to industry professionals, and stand out for potential hiring through our Intent to Hire initiative.',
   },
 ]
 
 export const about = {
   mission: [
-    'ZENITH ’26 is a three-day national-level technology event organized by SCOPE Club, MLR Institute of Technology, in association with the AWS Student Builder Group. Featuring AWS Student Community Day and a 24-hour hackathon, the event brings together innovators to explore emerging technologies, collaborate, and build impactful solutions.',
-    'ZENITH ’26 provides a platform for participants to explore emerging technologies, exchange ideas, and develop innovative solutions to real-world challenges.',
+    'Three days of emerging technology, from AWS Student Community Day to a hackathon, where participants exchange ideas and build solutions to real-world challenges.',
+    'Run with industry experts, on problem statements drawn from real industry challenges. Our Intent to Hire initiative, with the Training & Placements Department, opens potential hiring opportunities.',
   ],
   objectives: [
     'Encourage innovation and problem-solving',
@@ -113,10 +113,16 @@ export const about = {
   ],
 }
 
+/**
+ * Hackathon tracks. (Exported as `domains` for historical reasons; the site
+ * calls them tracks.) `name` is what problemStatements[].domain must match.
+ * Healthcare/Retail/BFSI names are official; the descriptions and focus tags
+ * for Retail and BFSI are placeholders written by us, so confirm or replace them.
+ */
 export const domains = [
   {
     index: '01',
-    name: 'AI for Healthcare',
+    name: 'Healthcare',
     short: 'HLT',
     description:
       'Develop AI-powered solutions that strengthen healthcare delivery through improved patient care, effective wellness monitoring, and streamlined hospital management.',
@@ -125,29 +131,30 @@ export const domains = [
   },
   {
     index: '02',
-    name: 'AI for Education',
-    short: 'EDU',
+    name: 'Retail',
+    short: 'RTL',
     description:
-      'Design AI-powered solutions that enhance personalized learning, increase student engagement, and support virtual classrooms, assessment tools, and skill-building platforms.',
-    focus: ['Personalised learning', 'Virtual classrooms', 'Assessment tools', 'Skill building'],
+      'Build solutions that improve how people shop and how retailers run, from customer experience and personalisation to inventory, demand forecasting and supply chain.',
+    focus: ['Customer experience', 'Inventory', 'Demand forecasting', 'Supply chain'],
     accent: 'mint',
   },
   {
     index: '03',
-    name: 'AI for Security',
-    short: 'SEC',
+    name: 'BFSI',
+    short: 'BFS',
     description:
-      'Developing AI-powered solutions for cybersecurity, surveillance, threat detection, monitoring, and public safety.',
-    focus: ['Cybersecurity', 'Surveillance', 'Threat detection', 'Public safety'],
+      'Banking, Financial Services & Insurance. Build secure, trustworthy solutions for payments, fraud detection, credit and risk, insurance and financial inclusion.',
+    focus: ['Payments', 'Fraud detection', 'Credit & risk', 'Insurance'],
     accent: 'purple',
   },
 ]
 
 /**
  * Problem statements page (/problem-statements/), from the official
- * "Problem Statements for ZENITH’26" brief. `domain` must match a
- * `domains[].name` above so each statement lands under the right heading;
- * a domain with no entries shows a "releasing soon" placeholder.
+ * "Problem Statements for ZENITH’26" brief. `domain` must match a track
+ * `name` above so each statement lands under the right heading; a track with
+ * no entries shows a "releasing soon" placeholder. Statements whose `domain`
+ * matches no track are kept here but not shown on the page.
  *
  * Fields: id, domain, title, summary (card teaser), description, objective,
  * optional `link` (full brief / PDF).
@@ -155,7 +162,7 @@ export const domains = [
 export const problemStatements = [
   {
     id: 'PS-01',
-    domain: 'AI for Healthcare',
+    domain: 'Healthcare',
     title: 'AI-assisted hospital coordination and patient flow',
     summary:
       'Prioritise patients, find the right bed across hospitals and cut waiting times at OPD, IPD and diagnostic labs.',
@@ -285,8 +292,12 @@ export const sponsors = {
 
 export const faqs = [
   {
-    q: 'What are the hackathon domains?',
-    a: 'The hackathon covers three domains: AI for Healthcare, AI for Education and AI for Security.',
+    q: 'What are the hackathon tracks?',
+    a: 'The hackathon has three tracks: Healthcare, Retail and BFSI (Banking, Financial Services & Insurance).',
+  },
+  {
+    q: 'Are there hiring opportunities?',
+    a: 'Yes. Finalists present to a jury of professionals from leading MNCs and tech startups, and our Intent to Hire initiative can lead to potential hiring opportunities.',
   },
   {
     q: 'What is the structure of the event?',

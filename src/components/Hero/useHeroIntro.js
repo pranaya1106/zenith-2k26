@@ -120,6 +120,7 @@ export function useHeroIntro(heroRef) {
           .from('.hero__presents .hero__rise', { yPercent: 115, duration: 1.1 }, 1.0)
           .from('.hero__theme .hero__rise', { yPercent: 112, duration: 1.15 }, 1.15)
           .from('.hero__lede .hero__rise', { yPercent: 112, stagger: 0.08 }, 1.3)
+          .from('.hero__hire .hero__rise', { yPercent: 112, duration: 1.1 }, 1.4)
           .from('.hero__timer', { y: 26, autoAlpha: 0, duration: 1.1 }, 1.45)
           .from('.hero__panels', { y: 30, autoAlpha: 0, duration: 1.1 }, 1.6)
           // navbar (its fade is a CSS transition on the is-intro class)

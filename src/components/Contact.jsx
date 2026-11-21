@@ -94,7 +94,7 @@ export default function Contact() {
                 <p className="contact__card-title">
                   Two days.
                   <br />
-                  Three domains.
+                  Three tracks.
                   <br />
                   One voyage.
                 </p>

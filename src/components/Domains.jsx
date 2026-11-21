@@ -1,5 +1,5 @@
 /**
- * Hackathon domains as an expanding panel gallery.
+ * Hackathon tracks as an expanding panel gallery.
  *
  * One panel is open at a time; the others collapse to slim columns with a
  * vertical label. Desktop opens a panel on hover, every device on click/tap,
@@ -137,15 +137,15 @@ function DomainPanels({ items }) {
 
 export default function Domains() {
   return (
-    <section className="section domains tone-dark" id="domains" aria-labelledby="domains-title">
+    <section className="section domains tone-dark" id="tracks" aria-labelledby="tracks-title">
       <div className="container section__inner">
         <SectionHead
           index="03"
           label="Track selection"
-          id="domains-title"
+          id="tracks-title"
           title={
             <>
-              Hackathon <em>domains</em>
+              Hackathon <em>tracks</em>
             </>
           }
           note="Three problem spaces, one weekend. Pick the frontier you can’t stop thinking about."
@@ -156,7 +156,7 @@ export default function Domains() {
         <div className="domains__cta" data-reveal>
           <div className="domains__cta-text">
             <span className="label label--pink">Next step</span>
-            <p>The ’26 problem statements are out. Read the full brief for each domain.</p>
+            <p>The ’26 problem statements are out. Read the full brief for each track.</p>
           </div>
           <div className="domains__cta-actions">
             <a className="btn btn--primary" href="/problem-statements/">

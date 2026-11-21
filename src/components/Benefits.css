@@ -118,7 +118,10 @@
   letter-spacing: 0.03em;
   line-height: 1;
   text-transform: uppercase;
-  white-space: nowrap;
+  /* Single words stay on one line; a longer title like "Hiring Opportunities"
+     wraps and centres instead of overflowing the card */
+  text-align: center;
+  text-wrap: balance;
   color: var(--mint);
   transform: rotate(-4deg);
 }
