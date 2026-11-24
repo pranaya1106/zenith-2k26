@@ -1,0 +1,315 @@
+/* "How it works": steps, the two phases, then the AI screening policy.
+   Flat, square-cornered and butted, in the language of the hero band. */
+
+.phases {
+  --ph-pad: clamp(1.4rem, 2.6vw, 2.4rem);
+}
+
+.ph-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Square bullet, same marker as the hero's details band */
+.ph-tag::before {
+  content: '';
+  width: 0.7em;
+  height: 0.7em;
+  flex: none;
+  background: var(--bullet-violet);
+}
+
+/* -------------------------------------------------------------- steps ---- */
+.ph-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.ph-steps li {
+  padding: clamp(1.4rem, 2.6vw, 2.2rem) clamp(1rem, 2.4vw, 2.2rem) clamp(1.4rem, 2.6vw, 2.2rem) 0;
+}
+
+.ph-steps li + li {
+  padding-left: clamp(1rem, 2.4vw, 2.2rem);
+  border-left: 1px solid var(--line);
+}
+
+.ph-steps__n {
+  display: block;
+  font-size: clamp(3.2rem, 2rem + 4.6vw, 6rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--bullet-violet);
+}
+
+.ph-steps h3 {
+  margin-top: clamp(0.9rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.5rem);
+  letter-spacing: -0.025em;
+}
+
+.ph-steps p {
+  max-width: 30ch;
+  margin-top: 0.5rem;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------- the phases ---- */
+.ph-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.ph-card {
+  padding: var(--ph-pad);
+  text-align: left;
+}
+
+.ph-card--one {
+  background: var(--charcoal);
+}
+
+.ph-card--two {
+  background: var(--indigo-band);
+}
+
+.ph-card--two .ph-tag::before {
+  background: var(--mint);
+}
+
+.ph-title {
+  margin-top: clamp(0.8rem, 1.6vw, 1.2rem);
+  font-size: clamp(1.45rem, 1rem + 1.6vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ph-price {
+  margin-top: clamp(0.8rem, 1.6vw, 1.2rem);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--mint);
+}
+
+.ph-points {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: clamp(1.2rem, 2.4vw, 1.8rem);
+}
+
+.ph-points li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  gap: 0.75rem;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.ph-points__mark {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.12em;
+  color: var(--mint);
+}
+
+.ph-invite {
+  margin-top: clamp(1.2rem, 2.4vw, 1.8rem);
+  padding-top: clamp(1rem, 2vw, 1.4rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+  color: #fff;
+}
+
+.ph-invite + .ph-points {
+  margin-top: 0.9rem;
+}
+
+.ph-tagline {
+  margin-top: clamp(1.4rem, 2.8vw, 2.2rem);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------- policy ---- */
+.ph-policy {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding-top: clamp(1.5rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--line);
+}
+
+.ph-policy__title {
+  margin-top: clamp(1rem, 2vw, 1.6rem);
+  font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.ph-policy__title em {
+  font-style: normal;
+  color: var(--pink);
+}
+
+.ph-policy__sub {
+  max-width: 34ch;
+  margin-top: clamp(1rem, 2vw, 1.6rem);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ph-policy__block-title {
+  margin-top: 0.7rem;
+  font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.ph-policy__intro {
+  max-width: 54ch;
+  margin-top: 0.9rem;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ph-rules {
+  margin-top: clamp(1.2rem, 2.4vw, 1.8rem);
+  border-top: 1px solid var(--line);
+}
+
+.ph-rules li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: clamp(0.9rem, 1.6vw, 1.2rem);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ph-rules strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.ph-rules__mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid currentColor;
+  color: var(--mint);
+}
+
+.ph-rules__mark svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.ph-rules .is-no .ph-rules__mark,
+.ph-rules .is-no strong {
+  color: var(--pink);
+}
+
+.ph-strict {
+  margin-top: clamp(1.4rem, 2.8vw, 2.2rem);
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1.1rem, 2.2vw, 1.7rem);
+  border-left: 4px solid var(--pink);
+  background: rgba(251, 87, 166, 0.08);
+}
+
+.ph-strict__title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--pink);
+}
+
+.ph-strict p + p {
+  margin-top: 0.6rem;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: #fff;
+}
+
+.ph-closing {
+  margin-top: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.55;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------ responsive -- */
+@media (max-width: 860px) {
+  .ph-grid,
+  .ph-policy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ph-policy {
+    gap: 2rem;
+  }
+
+  /* Steps stack: numeral on the left, text beside it */
+  .ph-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ph-steps li,
+  .ph-steps li + li {
+    display: grid;
+    grid-template-columns: clamp(3rem, 16vw, 4.4rem) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+    padding: 1.2rem 0;
+    border-left: 0;
+  }
+
+  .ph-steps li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .ph-steps__n {
+    grid-row: 1 / span 2;
+    font-size: clamp(2.8rem, 14vw, 4rem);
+  }
+
+  .ph-steps h3 {
+    margin-top: 0;
+  }
+}

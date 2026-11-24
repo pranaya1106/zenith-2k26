@@ -14,7 +14,7 @@ export default function FAQ() {
         <div className="faq__grid">
           <div className="faq__aside">
             <SectionHead
-              index="07"
+              index="08"
               label="FAQ"
               id="faq-title"
               title={

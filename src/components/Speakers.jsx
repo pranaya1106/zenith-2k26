@@ -6,7 +6,7 @@ export default function Speakers() {
     <section className="section speakers tone-dark" id="speakers" aria-labelledby="speakers-title">
       <div className="container section__inner">
         <SectionHead
-          index="05"
+          index="06"
           label="Speakers & mentors"
           id="speakers-title"
           title={

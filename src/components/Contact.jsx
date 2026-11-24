@@ -17,7 +17,7 @@ export default function Contact() {
     <section className="section contact tone-dark" id="contact" aria-labelledby="contact-title">
       <div className="container section__inner">
         <SectionHead
-          index="08"
+          index="09"
           label="Contact"
           id="contact-title"
           title={

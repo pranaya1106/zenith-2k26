@@ -4,6 +4,7 @@ import Benefits from './components/Benefits'
 import About from './components/About'
 import Domains from './components/Domains'
 import Timeline from './components/Timeline'
+import Phases from './components/Phases'
 import Speakers from './components/Speakers'
 import Sponsors from './components/Sponsors'
 import FAQ from './components/FAQ'
@@ -35,6 +36,7 @@ function Page() {
         <About />
         <Domains />
         <Timeline />
+        <Phases />
         <Speakers />
         <Sponsors />
         <FAQ />

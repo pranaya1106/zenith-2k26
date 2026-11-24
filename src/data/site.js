@@ -30,7 +30,7 @@ export const event = {
   },
   format: '2-day national hackathon + AWS Student Community Day',
   prizePool: '₹1.5 Lakh',
-  fee: '₹499',
+  fee: 'Free (Phase 1)',
   collaborator: 'AWS Student Builder Group at MLRIT',
   stats: [
     { value: '03', label: 'Days' },
@@ -43,7 +43,7 @@ export const event = {
 export const links = {
   /** Live '26 registration (Unstop). Every RegisterButton links here. */
   registration:
-    'https://unstop.com/o/nVtipkH?lb=y8puo0h&utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Scopesco2995',
+    'https://unstop.com/p/zenith26-duplicate-mlr-institute-of-technology-mlrit-hyderabad-1826211',
   /** Set to the live '26 problem statement URL when published. `null` opens the status dialog. */
   problemStatements: null,
   /** Genuine previous-edition destinations. */
@@ -69,6 +69,7 @@ export const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Tracks', href: '#tracks' },
   { label: 'Schedule', href: '#schedule' },
+  { label: 'How it works', href: '#how-it-works' },
   { label: 'Speakers', href: '#speakers' },
   { label: 'Sponsors', href: '#sponsors' },
   { label: 'FAQ', href: '#faq' },
@@ -116,8 +117,8 @@ export const about = {
 /**
  * Hackathon tracks. (Exported as `domains` for historical reasons; the site
  * calls them tracks.) `name` is what problemStatements[].domain must match.
- * Healthcare/Retail/BFSI names are official; the descriptions and focus tags
- * for Retail and BFSI are placeholders written by us, so confirm or replace them.
+ * Track names are official; descriptions and focus tags summarise the problem
+ * statements in data/problemStatements.js.
  */
 export const domains = [
   {
@@ -125,8 +126,8 @@ export const domains = [
     name: 'Healthcare',
     short: 'HLT',
     description:
-      'Develop AI-powered solutions that strengthen healthcare delivery through improved patient care, effective wellness monitoring, and streamlined hospital management.',
-    focus: ['Patient care', 'Wellness monitoring', 'Hospital management'],
+      'AI that supports clinicians and patients: triage, discharge plans, readmission risk, medication safety and care in low-connectivity areas.',
+    focus: ['Triage', 'Care plans', 'Readmission risk', 'Medication safety', 'Frontline care'],
     accent: 'pink',
   },
   {
@@ -134,8 +135,8 @@ export const domains = [
     name: 'Retail',
     short: 'RTL',
     description:
-      'Build solutions that improve how people shop and how retailers run, from customer experience and personalisation to inventory, demand forecasting and supply chain.',
-    focus: ['Customer experience', 'Inventory', 'Demand forecasting', 'Supply chain'],
+      'Data and AI for how retailers run: phantom stock, returns fraud, grounded shopping assistants, new-product forecasting and store feedback.',
+    focus: ['Inventory', 'Returns fraud', 'Shopping assistant', 'Demand forecasting', 'Store feedback'],
     accent: 'mint',
   },
   {
@@ -143,59 +144,17 @@ export const domains = [
     name: 'BFSI',
     short: 'BFS',
     description:
-      'Banking, Financial Services & Insurance. Build secure, trustworthy solutions for payments, fraud detection, credit and risk, insurance and financial inclusion.',
-    focus: ['Payments', 'Fraud detection', 'Credit & risk', 'Insurance'],
+      'Banking, Financial Services & Insurance: protecting customer data with role-aware PII masking, and guiding people to the right life cover.',
+    focus: ['PII masking', 'Access control', 'Life insurance advisory', 'Financial calculators'],
     accent: 'purple',
   },
 ]
 
 /**
- * Problem statements page (/problem-statements/), from the official
- * "Problem Statements for ZENITH’26" brief. `domain` must match a track
- * `name` above so each statement lands under the right heading; a track with
- * no entries shows a "releasing soon" placeholder. Statements whose `domain`
- * matches no track are kept here but not shown on the page.
- *
- * Fields: id, domain, title, summary (card teaser), description, objective,
- * optional `link` (full brief / PDF).
+ * Problem statements now live in data/problemStatements.js (12 statements:
+ * HC-01…05, RT-01…05, BFSI-01…02). Re-exported so existing imports keep working.
  */
-export const problemStatements = [
-  {
-    id: 'PS-01',
-    domain: 'Healthcare',
-    title: 'AI-assisted hospital coordination and patient flow',
-    summary:
-      'Prioritise patients, find the right bed across hospitals and cut waiting times at OPD, IPD and diagnostic labs.',
-    description:
-      'Arundhathi Hospital receives patients through its Outpatient Department (OPD) and Emergency Department. During high patient inflow, manual assessment and coordination can make it difficult to prioritize patients, identify suitable beds, and manage queues. Bed and specialized-facility availability changes continuously, while information across hospitals may be maintained independently. Patients may also experience long waits at OPD/IPD services and diagnostic labs when counters or processing stages are overloaded. The proposed system uses available vitals, symptoms, medical history, and test results to generate a severity and priority recommendation for clinical staff review. It matches care recommendations with local bed availability, queries participating hospitals when necessary, manages patient and lab queues, and presents live operational status and demand forecasts. Clinical decisions remain with qualified healthcare professionals.',
-    objective:
-      'To design and develop an AI-assisted healthcare coordination and hospital management platform that evaluates patient information, supports severity assessment, and recommends appropriate levels of care such as OPD, IPD, ICU, or specialized medical units based on patient requirements. The platform monitors real-time bed availability at Arundhathi Hospital and, when the required capacity is unavailable, connects with participating hospitals through an integrated Bed Availability API to identify suitable alternative facilities. It also streamlines patient flow by managing OPD consultations, IPD admissions, and diagnostic laboratory queues, reducing waiting times and improving resource allocation. Additionally, AI-driven analytics, centralized operational dashboards, and short-term patient demand forecasting help hospital administrators monitor resource utilization, plan staffing requirements, and make informed operational decisions, ultimately improving coordination and efficiency across healthcare facilities.',
-  },
-  {
-    id: 'PS-02',
-    domain: 'AI for Education',
-    title: 'AI-native code comprehension assessment platform',
-    summary:
-      'Evaluate how candidates understand code and collaborate with AI, not just whether the final code passes.',
-    description:
-      "For years, technical hiring focused on solving algorithmic problems in a blank editor under time pressure. However, the AI era has transformed software development, making code generation easier while increasing the importance of asking the right questions, evaluating AI-generated solutions, and identifying incorrect suggestions. Companies like Google and Meta have begun experimenting with AI-assisted interviews focused on understanding and debugging unfamiliar code. Yet most assessment platforms still evaluate only the final output, overlooking how candidates reach a solution. Two candidates may submit the same working fix, but one may carefully prompt, evaluate, and verify the AI's response, while the other blindly accepts generated code. Traditional scoreboards treat them equally, creating a major evaluation gap that fails to distinguish genuine engineering ability from AI dependency or recognize effective AI-assisted problem-solving.",
-    objective:
-      'The objective is to build an AI-native code comprehension assessment platform that evaluates how candidates understand code and collaborate with AI, rather than simply checking whether the final code passes. Candidates work in a time-bound browser workspace containing real-world projects with seeded bugs, inefficient logic, and performance issues, supported by a codebase-aware AI Coding Agent that provides explanations, hints, and suggested fixes without directly revealing solutions. Every prompt, AI response, token consumption, and code change is tracked by an AI Usage Analyzer to measure AI contribution, suggestion acceptance, and tokens consumed per bug fixed. An Evaluation Engine verifies submissions against seeded solutions, while a Reasoning Agent generates evidence-based scores for debugging, prompt engineering, coding skills, and AI dependence. A Behavioral Flagger identifies patterns such as blind pasting, over-reliance on AI, strong verification, and independent debugging. Finally, a transparent leaderboard presents dimension-wise scores, helping evaluators distinguish genuine engineering ability from AI-generated results.',
-  },
-  {
-    id: 'PS-03',
-    domain: 'AI for Security',
-    title: 'AI-powered campus-wide security surveillance',
-    summary:
-      'Turn existing CCTV into real-time threat detection with instant, timestamped alerts and video evidence.',
-    // NOTE: the latest PDF repeats Statement 2's hiring text here. This is the
-    // campus-security description from the earlier brief, which matches the objective.
-    description:
-      'Ensuring safety and security across large college campuses has become increasingly challenging due to the presence of multiple buildings, classrooms, laboratories, hostels, playgrounds, and entry and exit points. Traditional CCTV surveillance systems primarily rely on manual observation by security personnel, making it difficult to continuously oversee multiple camera feeds and identify security violations in real time. Incidents such as physical altercations, unauthorized entry, wall climbing or jumping, restricted-area access, suspicious movements, and other potentially dangerous activities may go unnoticed or be reported only after significant delays. The absence of an intelligent, centralized surveillance mechanism also makes incident identification, evidence collection, and timely response difficult. Therefore, there is a need for an AI-powered, campus-wide security surveillance system that integrates with existing CCTV infrastructure, uses computer vision and deep learning techniques to automatically detect potential security threats, and generates instant alerts with timestamps and visual evidence. Such a system would enable security personnel and college administrators to oversee multiple campus locations efficiently, respond quickly to potential incidents, maintain incident records, and improve the overall safety and security of students, faculty, and staff.',
-    objective:
-      'The objective is to develop an AI-powered, campus-wide security surveillance system that integrates with existing CCTV infrastructure to enable intelligent, real-time monitoring across college premises, including classrooms, laboratories, hostels, corridors, playgrounds, parking areas, and entrances. Using computer vision and deep learning, the system detects potential threats and suspicious activities such as physical altercations, unauthorized entry, wall climbing, restricted-area access, and unsafe behavior. It processes live video streams to identify violations and generate instant, timestamped alerts with relevant video evidence for timely intervention. A centralized dashboard provides real-time notifications, incident tracking, and secure event storage, reducing dependence on manual CCTV monitoring while improving threat detection, response efficiency, and overall campus safety.',
-  },
-]
+export { problemStatements } from './problemStatements'
 
 export const timeline = {
   provisional: false,
@@ -227,6 +186,74 @@ export const timeline = {
       copy: 'Celebrate innovation and recognize outstanding teams with a share of the ₹1,50,000 prize pool.',
     },
   ],
+}
+
+/**
+ * "How it works" section: copy from updated_hackathon_phases.docx, verbatim.
+ * Edit the wording here; the layout lives in components/Phases.jsx.
+ */
+export const phases = {
+  note: "Free to enter at Phase 1 — you only pay if you're shortlisted for the 24-hour hackathon.",
+  steps: [
+    { title: 'Form your team', copy: '3–4 members. The team lead registers everyone at once.' },
+    { title: 'Submit your PPT', copy: 'Free. Submit a PPT based on your selected problem statement.' },
+    { title: 'Build at Phase 2', copy: 'Shortlisted? Confirm your seat and build for 24 hours.' },
+  ],
+  phase1: {
+    tag: 'PHASE 01 • FREE',
+    title: 'PROBLEM STATEMENT PPT SUBMISSION',
+    points: [
+      'Free — submit your PPT; no payment or card required.',
+      'Teams of 3–4 members (team lead + members).',
+      'All participating teams must submit a valid PPT addressing their selected problem statement.',
+      'PPTs will be evaluated by industry professionals for problem relevance, clarity, feasibility, originality, and presentation quality.',
+      'Submissions will undergo strict AI-based evaluation.',
+      'A PPT template will be provided to all participating teams.',
+    ],
+  },
+  phase2: {
+    tag: 'PHASE 02',
+    title: 'HACKATHON CHALLENGE',
+    price: '₹499 / MEMBER',
+    points: [
+      'Pay ₹499 per member and upload the required documents.',
+      '24-hour on-site hackathon at MLR Institute of Technology.',
+      'Solutions will be judged by top industry professionals.',
+    ],
+    invite: 'BY INVITATION · 18–20 DECEMBER 2026 · MLR INSTITUTE OF TECHNOLOGY',
+    invitePoints: ['Only shortlisted teams are invited.'],
+  },
+  tagline: 'One registration. Two phases. A 24-hour build for shortlisted teams.',
+  policy: {
+    tag: 'PHASE 01 • EVALUATION & SCREENING',
+    title: ['AI SCREENING', 'POLICY.'],
+    sub: 'Strict originality check for all Phase 1 PPT submissions prior to hackathon shortlisting.',
+    blockTag: 'PHASE 01 • AI CONTENT SCREENING',
+    blockTitle: 'MANDATORY AI CHECK & SHORTLISTING',
+    intro:
+      'In Phase 1, all submitted PPTs will be AI checked during the evaluation process to ensure authentic, team-authored submissions.',
+    rules: [
+      {
+        ok: true,
+        label: 'AI Content Screening:',
+        copy: 'Every PPT submitted in Phase 1 will undergo a mandatory AI check as part of the evaluation process.',
+      },
+      {
+        ok: false,
+        label: 'Disqualification on Detection:',
+        copy: 'Even if some AI content is detected in the PPT, the submission will be disqualified in the evaluation process.',
+      },
+      {
+        ok: true,
+        label: 'Hackathon Shortlisting:',
+        copy: 'Only the PPTs that pass the AI screening will be shortlisted for the hackathon.',
+      },
+    ],
+    strictTitle: 'STRICT ORIGINALITY REQUIREMENT',
+    strictCopy:
+      'Keep your Phase 1 PPT completely original — any detected AI content leads to disqualification, and only teams passing the AI screening advance to the Phase 2 hackathon.',
+    closing: 'Original submissions only. Pass Phase 1 AI screening to be shortlisted for the 24-hour hackathon.',
+  },
 }
 
 export const speakers = {
@@ -300,8 +327,8 @@ export const faqs = [
     a: 'Yes. Finalists present to a jury of professionals from leading MNCs and tech startups, and our Intent to Hire initiative can lead to potential hiring opportunities.',
   },
   {
-    q: 'What is the structure of the event?',
-    a: 'It is a 3-day event that includes workshops and competitions conducted simultaneously.',
+    q: 'How does registration and selection work?',
+    a: 'Phase 1 is free: submit a PPT on your chosen problem statement. Shortlisted teams pay ₹499 per member for Phase 2, the 24-hour on-site hackathon. See "How it works" above.',
   },
   {
     q: 'What tools and technologies can I use?',
@@ -309,7 +336,7 @@ export const faqs = [
   },
   {
     q: 'Do I need a team to participate?',
-    a: 'You can participate individually or as part of a team with up to four members. If you don’t have a team, we’ll help you form one at the venue.',
+    a: 'Teams have 3–4 members. The team lead registers everyone at once.',
   },
   {
     q: 'Will food or refreshments be provided?',
@@ -317,7 +344,7 @@ export const faqs = [
   },
   {
     q: 'How will the projects be evaluated?',
-    a: 'Projects will be evaluated based on innovation, technical implementation, user experience, feasibility and presentation.',
+    a: 'In Phase 1, industry professionals review your PPT for problem relevance, clarity, feasibility, originality and presentation quality, plus a mandatory AI-content check. In Phase 2, solutions are judged by industry professionals.',
   },
 ]
 

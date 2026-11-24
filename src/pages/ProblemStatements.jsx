@@ -1,9 +1,10 @@
 /**
  * Standalone problem statements page, served at /problem-statements/.
  *
- * Statements come from `problemStatements` in data/site.js, grouped under
- * each hackathon track. Tracks with no statements yet show a placeholder,
- * so the page is ready to publish before the briefs are written.
+ * Statements come from data/problemStatements.js (HC, RT and BFSI series) and
+ * are grouped under each hackathon track. A statement shows its ID, title and
+ * objective; "Read full statement" opens the rest (context, resources,
+ * constraints, expected outcome, stretch goal) in place.
  */
 import { useState } from 'react'
 import { contact, domains, problemStatements } from '../data/site'
@@ -15,49 +16,90 @@ import './ProblemStatements.css'
 const NOTICE =
   'Detailed versions of the selected problem statements will be shared before the hackathon begins.'
 
+// "**Label:** rest" in the source text becomes a bold label
+function Rich({ text }) {
+  const m = text.match(/^\*\*(.+?)\*\*\s*(.*)$/s)
+  if (!m) return text
+  return (
+    <>
+      <strong>{m[1]}</strong> {m[2]}
+    </>
+  )
+}
+
+function Block({ title, children }) {
+  return (
+    <section className="ps-block">
+      <h4>{title}</h4>
+      {children}
+    </section>
+  )
+}
+
+function Bullets({ items }) {
+  return (
+    <ul className="ps-bullets">
+      {items.map((item) => (
+        <li key={item}>
+          <Rich text={item} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function StatementCard({ statement }) {
   const [open, setOpen] = useState(false)
   const detailId = `${statement.id}-detail`
-  const hasDetail = Boolean(statement.description || statement.objective)
 
   return (
     <li className={`ps-card${open ? ' is-open' : ''}`}>
       <span className="ps-card__id">{statement.id}</span>
       <h3 className="ps-card__title">{statement.title}</h3>
-      {statement.summary ? <p className="ps-card__summary">{statement.summary}</p> : null}
+      <p className="ps-card__summary">{statement.objective}</p>
 
-      {hasDetail ? (
-        <>
-          {/* Collapsed with grid rows so the height animates without JS measuring */}
-          <div className="ps-card__detail" id={detailId} aria-hidden={!open} inert={!open ? '' : undefined}>
-            <div className="ps-card__detail-inner">
-              {statement.description ? (
-                <section>
-                  <h4>Problem description</h4>
-                  <p>{statement.description}</p>
-                </section>
-              ) : null}
-              {statement.objective ? (
-                <section>
-                  <h4>Objective</h4>
-                  <p>{statement.objective}</p>
-                </section>
-              ) : null}
-            </div>
-          </div>
+      {/* Collapsed with grid rows so the height animates without JS measuring */}
+      <div className="ps-card__detail" id={detailId} aria-hidden={!open} inert={!open ? '' : undefined}>
+        <div className="ps-card__detail-inner">
+          <Block title="Problem context">
+            <p>{statement.context}</p>
+          </Block>
+          <Block title="Resources & data provided">
+            <Bullets items={statement.resources} />
+          </Block>
+          <Block title="Assumptions & constraints">
+            <Bullets items={statement.constraints} />
+          </Block>
+          {statement.deliverables ? (
+            <Block title="Deliverables & implementation fit">
+              <Bullets items={statement.deliverables} />
+            </Block>
+          ) : null}
+          <Block title={statement.outcomeTitle}>
+            <ol className="ps-outcome">
+              {statement.outcome.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          </Block>
+          {statement.stretch ? (
+            <Block title="Stretch goal">
+              <p>{statement.stretch}</p>
+            </Block>
+          ) : null}
+        </div>
+      </div>
 
-          <button
-            type="button"
-            className="ps-card__toggle"
-            aria-expanded={open}
-            aria-controls={detailId}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? 'Hide full statement' : 'Read full statement'}
-            <span className="ps-card__chev" aria-hidden="true" />
-          </button>
-        </>
-      ) : null}
+      <button
+        type="button"
+        className="ps-card__toggle"
+        aria-expanded={open}
+        aria-controls={detailId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {open ? 'Hide full statement' : 'Read full statement'}
+        <span className="ps-card__chev" aria-hidden="true" />
+      </button>
 
       {statement.link ? (
         <a className="arrow-link ps-card__link" href={statement.link} target="_blank" rel="noopener noreferrer">

@@ -43,7 +43,7 @@ export default function Sponsors() {
 
       <div className="container section__inner">
         <SectionHead
-          index="06"
+          index="07"
           label="Sponsors"
           id="sponsors-title"
           title={

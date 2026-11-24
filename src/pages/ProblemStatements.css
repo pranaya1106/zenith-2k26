@@ -189,10 +189,66 @@
   color: var(--ps-accent);
 }
 
-.ps-card__detail p {
+.ps-card__detail p,
+.ps-bullets li,
+.ps-outcome li {
   font-size: var(--fs-sm);
   line-height: 1.7;
   color: rgba(244, 242, 246, 0.82);
+}
+
+.ps-card__detail strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.ps-bullets,
+.ps-outcome {
+  display: grid;
+  gap: 0.55rem;
+}
+
+/* Square violet bullet, as in the hero's details band */
+.ps-bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.ps-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--bullet-violet);
+}
+
+.ps-outcome {
+  counter-reset: outcome;
+}
+
+.ps-outcome li {
+  position: relative;
+  padding-left: 1.9rem;
+  counter-increment: outcome;
+}
+
+.ps-outcome li::before {
+  content: counter(outcome, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ps-accent);
+}
+
+/* The sections inside an expanded statement */
+.ps-block + .ps-block {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
 }
 
 .ps-card__toggle {
