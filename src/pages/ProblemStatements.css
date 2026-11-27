@@ -60,7 +60,7 @@
 
 /* --------------------------------------------------------------- main ---- */
 .ps-main {
-  padding-top: clamp(2.5rem, 6vw, 5rem);
+  padding-top: clamp(0.75rem, 1.6vw, 1.25rem);
 }
 
 .ps-domains {
@@ -303,20 +303,6 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-}
-
-/* Standing note under the statements */
-.ps-notice {
-  max-width: 62ch;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  padding: 1.1rem 1.4rem;
-  border-radius: 12px;
-  /* Solid brand mint (the same green as the "briefly" headings), dark text */
-  background: var(--mint);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--ink);
 }
 
 .ps-contact {

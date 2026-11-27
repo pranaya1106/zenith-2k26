@@ -13,9 +13,6 @@ import { ArrowRight, ArrowUpRight } from '../components/ui/Icons'
 import '../App.css'
 import './ProblemStatements.css'
 
-const NOTICE =
-  'Detailed versions of the selected problem statements will be shared before the hackathon begins.'
-
 // "**Label:** rest" in the source text becomes a bold label
 function Rich({ text }) {
   const m = text.match(/^\*\*(.+?)\*\*\s*(.*)$/s)
@@ -150,8 +147,6 @@ export default function ProblemStatements() {
             }
             wide
           />
-
-          <p className="ps-notice ps-notice--top">{NOTICE}</p>
 
           <div className="ps-domains">
             {domains.map((domain) => {
