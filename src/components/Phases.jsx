@@ -6,9 +6,9 @@
  * halves (charcoal and indigo, like the hero's date/location band), then the
  * screening policy as a two-column spread with the rules as a ruled list.
  */
-import { phases } from '../data/site'
+import { links, phases } from '../data/site'
 import SectionHead from './ui/SectionHead'
-import { Check, Cross } from './ui/Icons'
+import { ArrowUpRight, Check, Cross } from './ui/Icons'
 import './Phases.css'
 
 function Points({ items }) {
@@ -119,6 +119,32 @@ export default function Phases() {
             </aside>
 
             <p className="ph-closing">{policy.closing}</p>
+          </div>
+        </div>
+
+        {/* Team ID & status lookup */}
+        <div className="ph-check" data-reveal>
+          <div className="ph-check__copy">
+            <p className="ph-tag">SHORTLIST • TEAM STATUS</p>
+            <h3 className="ph-check__title">
+              CHECK YOUR TEAM ID &amp; <em>STATUS.</em>
+            </h3>
+            <p className="ph-check__sub">
+              Registered already? Look up your team ID and see where your submission stands after
+              the Phase 1 evaluation.
+            </p>
+          </div>
+
+          <div className="ph-check__cta">
+            <a
+              className="btn btn--primary"
+              href={links.teamStatus}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Check team status
+              <ArrowUpRight />
+            </a>
           </div>
         </div>
       </div>

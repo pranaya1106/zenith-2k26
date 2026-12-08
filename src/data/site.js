@@ -46,6 +46,8 @@ export const links = {
     'https://unstop.com/p/zenith26-duplicate-mlr-institute-of-technology-mlrit-hyderabad-1826211',
   /** Set to the live '26 problem statement URL when published. `null` opens the status dialog. */
   problemStatements: null,
+  /** Team ID + shortlisting status lookup for registered teams. */
+  teamStatus: 'https://zenith-team-id.tsaishreeharsha2304.workers.dev/',
   /** Genuine previous-edition destinations. */
   problemStatementsArchive: 'https://zenithps.vercel.app/',
   itineraryArchive: 'https://zenith-itinerary.vercel.app/',
