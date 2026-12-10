@@ -10,6 +10,7 @@ import Sponsors from './components/Sponsors'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import FloatingPS from './components/FloatingPS'
 import { DialogProvider } from './components/ui/Dialog'
 import { useEffect } from 'react'
 import { useReveal } from './hooks/useReveal'
@@ -44,6 +45,7 @@ function Page() {
       </main>
 
       <Footer />
+      <FloatingPS />
     </div>
   )
 }
