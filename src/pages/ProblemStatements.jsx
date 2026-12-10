@@ -79,7 +79,7 @@ function StatementDetail({ statement }) {
       )}
       {files?.zip ? (
         <a className="ps-download" href={files.zip} download>
-          Download all datasets
+          Download all files
           <ArrowDown />
         </a>
       ) : null}
