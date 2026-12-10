@@ -2,114 +2,100 @@
  * Standalone problem statements page, served at /problem-statements/.
  *
  * Statements come from data/problemStatements.js (HC, RT and BFSI series) and
- * are grouped under each hackathon track. A statement shows its ID, title and
- * objective; "Read full statement" opens the rest (context, resources,
- * constraints, expected outcome, stretch goal) in place.
+ * are grouped under each hackathon track. A card shows only its ID and title;
+ * "Read full statement" opens its own page (?id=HC-01) with the full README
+ * (public/problem-statements/), ending with a button to the dataset folder.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { marked } from 'marked'
+import DOMPurify from 'dompurify'
+import { statementFiles } from '../data/statementFiles'
 import { contact, domains, problemStatements } from '../data/site'
 import SectionHead from '../components/ui/SectionHead'
-import { ArrowRight, ArrowUpRight } from '../components/ui/Icons'
+import { ArrowDown, ArrowRight } from '../components/ui/Icons'
 import '../App.css'
 import './ProblemStatements.css'
 
-// "**Label:** rest" in the source text becomes a bold label
-function Rich({ text }) {
-  const m = text.match(/^\*\*(.+?)\*\*\s*(.*)$/s)
-  if (!m) return text
-  return (
-    <>
-      <strong>{m[1]}</strong> {m[2]}
-    </>
-  )
-}
+// Fetched READMEs are cached for the session
+const briefCache = new Map()
 
-function Block({ title, children }) {
-  return (
-    <section className="ps-block">
-      <h4>{title}</h4>
-      {children}
-    </section>
-  )
-}
+function useBrief(file, enabled) {
+  const [state, setState] = useState(() => ({ html: briefCache.get(file) ?? null, error: false }))
 
-function Bullets({ items }) {
-  return (
-    <ul className="ps-bullets">
-      {items.map((item) => (
-        <li key={item}>
-          <Rich text={item} />
-        </li>
-      ))}
-    </ul>
-  )
+  useEffect(() => {
+    if (!enabled || briefCache.has(file)) return
+    let live = true
+    fetch(`/problem-statements/${file}.md`)
+      .then((r) => {
+        if (!r.ok) throw new Error(r.status)
+        return r.text()
+      })
+      .then((md) => {
+        const html = DOMPurify.sanitize(marked.parse(md))
+        briefCache.set(file, html)
+        if (live) setState({ html, error: false })
+      })
+      .catch(() => live && setState({ html: null, error: true }))
+    return () => {
+      live = false
+    }
+  }, [file, enabled])
+
+  return { html: state.html ?? briefCache.get(file) ?? null, error: state.error }
 }
 
 function StatementCard({ statement }) {
-  const [open, setOpen] = useState(false)
-  const detailId = `${statement.id}-detail`
-
   return (
-    <li className={`ps-card${open ? ' is-open' : ''}`}>
+    <li className="ps-card">
       <span className="ps-card__id">{statement.id}</span>
       <h3 className="ps-card__title">{statement.title}</h3>
-      <p className="ps-card__summary">{statement.objective}</p>
+      <a className="ps-card__toggle" href={`/problem-statements/?id=${statement.id}`}>
+        Read full statement
+        <ArrowRight />
+      </a>
+    </li>
+  )
+}
 
-      {/* Collapsed with grid rows so the height animates without JS measuring */}
-      <div className="ps-card__detail" id={detailId} aria-hidden={!open} inert={!open ? '' : undefined}>
-        <div className="ps-card__detail-inner">
-          <Block title="Problem context">
-            <p>{statement.context}</p>
-          </Block>
-          <Block title="Resources & data provided">
-            <Bullets items={statement.resources} />
-          </Block>
-          <Block title="Assumptions & constraints">
-            <Bullets items={statement.constraints} />
-          </Block>
-          {statement.deliverables ? (
-            <Block title="Deliverables & implementation fit">
-              <Bullets items={statement.deliverables} />
-            </Block>
-          ) : null}
-          <Block title={statement.outcomeTitle}>
-            <ol className="ps-outcome">
-              {statement.outcome.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ol>
-          </Block>
-          {statement.stretch ? (
-            <Block title="Stretch goal">
-              <p>{statement.stretch}</p>
-            </Block>
-          ) : null}
-        </div>
-      </div>
+// Full statement on its own page: /problem-statements/?id=HC-01
+function StatementDetail({ statement }) {
+  const files = statementFiles[statement.id]
+  const { html, error } = useBrief(files?.file, !!files)
 
-      <button
-        type="button"
-        className="ps-card__toggle"
-        aria-expanded={open}
-        aria-controls={detailId}
-        onClick={() => setOpen((v) => !v)}
-      >
-        {open ? 'Hide full statement' : 'Read full statement'}
-        <span className="ps-card__chev" aria-hidden="true" />
-      </button>
-
-      {statement.link ? (
-        <a className="arrow-link ps-card__link" href={statement.link} target="_blank" rel="noopener noreferrer">
-          Read the full brief
-          <ArrowUpRight />
+  const accent = domains.find((d) => d.name === statement.domain)?.accent
+  return (
+    <article className={`ps-detail${accent ? ` ps-detail--${accent}` : ''}`}>
+      <a className="ps-detail__back" href="/problem-statements/">
+        <ArrowRight className="ps-bar__back-icon" />
+        All problem statements
+      </a>
+      <span className="ps-card__id">
+        {statement.id} · {statement.domain}
+      </span>
+      {html ? (
+        <div className="ps-md" dangerouslySetInnerHTML={{ __html: html }} />
+      ) : (
+        <p className="ps-md__status">{error ? 'Could not load the statement. Please try again.' : 'Loading…'}</p>
+      )}
+      {files?.zip ? (
+        <a className="ps-download" href={files.zip} download>
+          Download all datasets
+          <ArrowDown />
         </a>
       ) : null}
-    </li>
+    </article>
   )
 }
 
 export default function ProblemStatements() {
   const total = problemStatements.length
+  const selectedId = new URLSearchParams(window.location.search).get('id')
+  const selected = problemStatements.find((s) => s.id === selectedId)
+
+  useEffect(() => {
+    document.title = selected ? `${selected.id} ${selected.title} — ZENITH ’26` : 'Problem Statements — ZENITH ’26 | The AI Voyage'
+    window.scrollTo(0, 0)
+  }, [selected])
 
   return (
     <div className="app ps-page tone-dark">
@@ -131,6 +117,10 @@ export default function ProblemStatements() {
 
       <main id="main" className="section ps-main">
         <div className="container">
+          {selected ? (
+            <StatementDetail statement={selected} />
+          ) : (
+            <>
           <SectionHead
             index="2K26"
             label="Hackathon briefs"
@@ -180,6 +170,9 @@ export default function ProblemStatements() {
               )
             })}
           </div>
+
+            </>
+          )}
 
           <p className="ps-contact">
             Questions about a brief? Write to{' '}
